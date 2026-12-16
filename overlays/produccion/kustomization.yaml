@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: biblioteca-prod
+
+labels:
+  - pairs:
+      entorno: produccion
+    includeSelectors: false
+
+resources:
+  - ../../base
+  - namespace.yaml
+
+replicas:
+  - name: web
+    count: 3
+  - name: catalogo
+    count: 2
+
+patches:
+  - path: catalogo-texto-patch.yaml
+  - path: web-memoria-patch.yaml
